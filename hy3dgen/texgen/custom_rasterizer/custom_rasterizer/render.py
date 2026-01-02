@@ -24,9 +24,15 @@ def rasterize(pos, tri, resolution, clamp_depth=torch.zeros(0), use_depth_prior=
     pos = pos.contiguous()
     tri = tri.contiguous()
 
-    # On macOS, force CPU for stability as MPS kernels in custom_rasterizer are unstable
+    # Check device: Use MPS if available on Mac, otherwise default to CPU
+    target_device = pos.device
     if platform.system() == 'darwin':
-        target_device = torch.device("cpu")
+        if torch.backends.mps.is_available() and pos.device.type != 'cpu': 
+            target_device = torch.device("mps")
+        elif pos.device.type == 'mps':
+            target_device = torch.device("mps")
+        else:
+            target_device = torch.device("cpu")
     elif pos.device.type == 'cuda':
         # Keep CUDA device if on Linux/Windows and CUDA is available/used
         target_device = pos.device
@@ -49,14 +55,13 @@ def rasterize(pos, tri, resolution, clamp_depth=torch.zeros(0), use_depth_prior=
 
 
 def interpolate(col, findices, barycentric, tri):
-    # On macOS, force CPU for stability
-    if platform.system() == 'darwin':
-        target_device = torch.device("cpu")
-    else:
-        target_device = col.device
-    print(f"DEBUG: interpolate starting. col.shape={col.shape}, findices.shape={findices.shape}, barycentric.shape={barycentric.shape}, tri.shape={tri.shape}")
-    print(f"DEBUG: target_device={target_device}")
-
+    # Ensure index tensors are on the same device as 'col'
+    target_device = col.device
+    
+    # On macOS, ensure we use MPS if available for efficiency
+    if platform.system() == 'darwin' and torch.backends.mps.is_available() and target_device.type != 'cpu':
+        target_device = torch.device("mps")
+    
     findices = findices.long().to(target_device)
     tri = tri.long().to(target_device)
     barycentric = barycentric.to(target_device)

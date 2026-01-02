@@ -185,28 +185,20 @@ class Basic2p5DTransformerBlock(torch.nn.Module):
         if num_in_batch > 1 and self.use_ma:
             multivew_hidden_states = rearrange(norm_hidden_states, '(b n) l c -> b (n l) c', n=num_in_batch)
 
-            # Performance patch for macOS: 
+            # Sliced Multiview Attention for MPS efficiency/stability
             # High-res multiview attention creates massive matrices (e.g. 24k x 24k) that can crash MPS.
-            # We offload to CPU if the sequence length is too large.
-            if multivew_hidden_states.is_mps and multivew_hidden_states.shape[1] > 10000:
-                device_orig = multivew_hidden_states.device
-                mv_cpu = multivew_hidden_states.cpu()
-                self.attn_multiview.to("cpu")
-                
-                # Ensure all tensors in kwargs are on the same device
-                def _to_cpu_rec(d):
-                    if isinstance(d, torch.Tensor): return d.cpu()
-                    if isinstance(d, dict): return {k: _to_cpu_rec(v) for k, v in d.items()}
-                    return d
-                cpu_kwargs = _to_cpu_rec(cross_attention_kwargs)
-
-                attn_output_cpu = self.attn_multiview(
-                    mv_cpu,
-                    encoder_hidden_states=mv_cpu,
-                    **cpu_kwargs
-                )
-                attn_output = attn_output_cpu.to(device_orig)
-                self.attn_multiview.to(device_orig)
+            if multivew_hidden_states.is_mps and multivew_hidden_states.shape[1] > 4096:
+                slice_size = 4096
+                output_chunks = []
+                for i in range(0, multivew_hidden_states.shape[1], slice_size):
+                    query_slice = multivew_hidden_states[:, i : i + slice_size, :]
+                    output_slice = self.attn_multiview(
+                        query_slice,
+                        encoder_hidden_states=multivew_hidden_states,
+                        **cross_attention_kwargs
+                    )
+                    output_chunks.append(output_slice)
+                attn_output = torch.cat(output_chunks, dim=1)
             else:
                 attn_output = self.attn_multiview(
                     multivew_hidden_states,

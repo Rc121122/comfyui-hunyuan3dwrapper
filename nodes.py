@@ -818,7 +818,6 @@ class Hy3DSampleMultiView:
             if control_images[i].mode == 'L':
                 control_images[i] = control_images[i].point(lambda x: 255 if x > 1 else 0, mode='1')
 
-        print(f"DEBUG: Processing {len(control_images)} control images...")
         num_view = len(control_images) // 2
         normal_image = [[control_images[i] for i in range(num_view)]]
         position_image = [[control_images[i + num_view] for i in range(num_view)]]
@@ -833,7 +832,6 @@ class Hy3DSampleMultiView:
             if hasattr(self, "default_scheduler"):
                 pipeline.scheduler = self.default_scheduler
 
-        print(f"DEBUG: Calling pipeline with num_view={num_view}, view_size={view_size}, steps={steps}")
         multiview_images = pipeline(
             input_image,
             width=view_size,
@@ -850,7 +848,6 @@ class Hy3DSampleMultiView:
             denoise_strength=denoise_strength
             ).images
 
-        print(f"DEBUG: Pipeline call finished. multiview_images shape: {multiview_images.shape}")
         out_tensors = multiview_images.permute(0, 2, 3, 1).cpu().float()
         
         return (out_tensors,)

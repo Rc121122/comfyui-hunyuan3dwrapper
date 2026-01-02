@@ -135,12 +135,7 @@ class MeshRender():
         use_antialias=True, max_mip_level=None, filter_mode='linear',
         bake_mode='linear', raster_mode='cr', device='mps', ortho_scale=1.2,
     ):
-        import platform
-        if platform.system() == 'darwin':
-            print("WARNING: Forcing MeshRender to CPU on macOS to prevent silent crashes in custom_rasterizer.")
-            self.device = 'cpu'
-        else:
-            self.device = device
+        self.device = device
 
         self.set_default_render_resolution(default_resolution)
         self.set_default_texture_resolution(texture_size)
