@@ -227,15 +227,24 @@ class DownloadAndLoadHy3DDelightModel:
                 local_dir_use_symlinks=False,
             )
 
+        import platform
+        is_macos = platform.system() == 'darwin'
+
         from diffusers import StableDiffusionInstructPix2PixPipeline, EulerAncestralDiscreteScheduler
+
+        dtype = torch.float16
+        if device.type == "mps" or is_macos:
+            log.info("Forcing Delight model to CPU and float32 on macOS for stability")
+            device = torch.device("cpu")
+            dtype = torch.float32
 
         delight_pipe = StableDiffusionInstructPix2PixPipeline.from_pretrained(
             model_path,
-            torch_dtype=torch.float16,
+            torch_dtype=dtype,
             safety_checker=None,
         )
         delight_pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(delight_pipe.scheduler.config)
-        delight_pipe = delight_pipe.to(device, torch.float16)
+        delight_pipe = delight_pipe.to(device, dtype)
 
         
 
@@ -246,7 +255,8 @@ class DownloadAndLoadHy3DDelightModel:
             if compile_args["compile_vae"]:
                 delight_pipe.vae = torch.compile(delight_pipe.vae)
         else:
-            delight_pipe.enable_model_cpu_offload()
+            if device.type != "cpu":
+                delight_pipe.enable_model_cpu_offload()
         
         return (delight_pipe,)
         

@@ -35,15 +35,24 @@ class Light_Shadow_Remover():
         self.cfg_image = 1.5
         self.cfg_text = 1.0
 
+        import platform
+        is_macos = platform.system() == 'darwin'
+
+        dtype = torch.float16
+        if self.device == 'mps' or is_macos:
+            self.device = 'cpu'
+            dtype = torch.float32
+
         pipeline = StableDiffusionInstructPix2PixPipeline.from_pretrained(
             model_path,
-            torch_dtype=torch.float16,
+            torch_dtype=dtype,
             safety_checker=None,
         )
         pipeline.scheduler = EulerAncestralDiscreteScheduler.from_config(pipeline.scheduler.config)
         pipeline.set_progress_bar_config(disable=True)
 
-        self.pipeline = pipeline.to(self.device, torch.float16)
+        self.pipeline = pipeline.to(self.device, dtype)
+        self.device = torch.device(self.device) if isinstance(self.device, str) else self.device
 
     @torch.no_grad()
     def __call__(self, image):
