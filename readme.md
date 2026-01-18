@@ -2,6 +2,10 @@
 # ComfyUI wrapper for [Hunyuan3D-2](https://github.com/Tencent/Hunyuan3D-2)
 ---
 
+# Update MacOS support
+
+[README_macOS.md](./README_macOS.md)
+
 ![image](https://github.com/user-attachments/assets/a5fcd4e1-f9d1-4c21-b299-c9af85dee163)
 
 ## Models

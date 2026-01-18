@@ -8,7 +8,7 @@ This fork is specifically optimized for hardware-accelerated 3D generation on **
   - **Sliced Attention**: Implemented a chunked attention mechanism for the Multiview Diffusion model. This prevents the frequent "Out of Memory" or fatal system crashes on MPS when handling large sequence lengths (e.g., 24k tokens).
   - **Metal Accelerated Rendering**: Custom rasterizer and mesh processor now use native Metal kernels.
 - **🛡️ Enhanced Stability**:
-  - **Delight Model CPU Fallback**: Automatically offloads the Delight model to the CPU with `float32` precision to avoid noisy artifacts (garbage pixels) seen with the MPS VAE.
+  - **Delight Model GPU Support**: Now fully optimized for MPS with improved precision and stability, eliminating previous artifacts.
   - **Metal Kernel Fixes**: Corrected shader syntax in `rasterizer.metal` for full hardware compatibility.
 - **📦 Pre-compiled Binaries**: Includes pre-built macOS `.whl` files to bypass the need for a complex C++ build environment.
 
@@ -20,8 +20,7 @@ Ensure you have a modern macOS environment (macOS 14+ recommended) with Python 3
 ### 2. Install Dependencies
 Navigate to the custom node directory and install the required Python packages:
 ```bash
-pip install -r requirements.txt
-pip install -r requirements_extras.txt
+pip install -r requirements_macos.txt
 ```
 
 ### 3. Install Pre-built Extensions

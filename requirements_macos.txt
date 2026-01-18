@@ -1,0 +1,21 @@
+trimesh
+diffusers>=0.31.0
+accelerate
+huggingface_hub
+einops
+opencv-python
+transformers
+xatlas
+pymeshlab
+pygltflib
+scikit-learn
+scikit-image
+pybind11
+#for rendering the mesh
+git+https://github.com/EasternJournalist/utils3d.git#egg=utils3d
+# nvdiffrast not supported on macOS, using custom rasterizer instead
+#for quad remeshing node
+pynanoinstantmeshes
+#for fast decimation node
+pyfqmr
+diso
