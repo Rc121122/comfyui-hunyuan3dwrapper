@@ -40,7 +40,7 @@ class Light_Shadow_Remover():
 
         dtype = torch.float16
         if self.device == 'mps' or is_macos:
-            self.device = 'cpu'
+            self.device = 'mps'
             dtype = torch.float32
 
         pipeline = StableDiffusionInstructPix2PixPipeline.from_pretrained(
@@ -52,6 +52,11 @@ class Light_Shadow_Remover():
         pipeline.set_progress_bar_config(disable=True)
 
         self.pipeline = pipeline.to(self.device, dtype)
+        if self.device == 'mps' or (isinstance(self.device, torch.device) and self.device.type == 'mps'):
+            self.pipeline.enable_vae_tiling()
+            self.pipeline.enable_vae_slicing()
+            self.pipeline.enable_attention_slicing()
+
         self.device = torch.device(self.device) if isinstance(self.device, str) else self.device
 
     @torch.no_grad()

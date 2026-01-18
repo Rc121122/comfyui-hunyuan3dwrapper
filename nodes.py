@@ -230,13 +230,13 @@ class DownloadAndLoadHy3DDelightModel:
         import platform
         is_macos = platform.system() == 'darwin'
 
-        from diffusers import StableDiffusionInstructPix2PixPipeline, EulerAncestralDiscreteScheduler
-
         dtype = torch.float16
         if device.type == "mps" or is_macos:
-            log.info("Forcing Delight model to CPU and float32 on macOS for stability")
-            device = torch.device("cpu")
+            log.info("Optimizing Delight model for MPS GPU stability (float32 + tiling/slicing)")
+            device = torch.device("mps")
             dtype = torch.float32
+
+        from diffusers import StableDiffusionInstructPix2PixPipeline, EulerAncestralDiscreteScheduler
 
         delight_pipe = StableDiffusionInstructPix2PixPipeline.from_pretrained(
             model_path,
@@ -245,6 +245,11 @@ class DownloadAndLoadHy3DDelightModel:
         )
         delight_pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(delight_pipe.scheduler.config)
         delight_pipe = delight_pipe.to(device, dtype)
+
+        if device.type == "mps":
+            delight_pipe.enable_vae_tiling()
+            delight_pipe.enable_vae_slicing()
+            delight_pipe.enable_attention_slicing()
 
         
 
@@ -288,6 +293,9 @@ class Hy3DDelightImage:
         device = mm.get_torch_device()
         offload_device = mm.unet_offload_device()
         print("image in shape", image.shape)
+        if delight_pipe.device.type == "mps":
+            torch.mps.empty_cache()
+
         if scheduler is not None:
             if not hasattr(self, "default_scheduler"):
                 self.default_scheduler = delight_pipe.scheduler
