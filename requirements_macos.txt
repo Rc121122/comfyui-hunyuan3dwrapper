@@ -1,21 +1,21 @@
-trimesh
-diffusers>=0.31.0
-accelerate
+# MacOS specific requirements
+# If some packages conflict, try delete the version number
+
+trimesh==4.4.7
+diffusers==0.36.0
+accelerate==1.1.1
 huggingface_hub
-einops
-opencv-python
-transformers
-xatlas
-pymeshlab
-pygltflib
-scikit-learn
-scikit-image
-pybind11
-#for rendering the mesh
-git+https://github.com/EasternJournalist/utils3d.git#egg=utils3d
+einops==0.8.1
+opencv-python==4.12.0.88
+transformers==4.57.3
+xatlas==0.0.11
+pymeshlab==2025.7
+pygltflib==1.16.5
+scikit-learn==1.8.0
+scikit-image==0.24.0
+pybind11==3.0.1
 # nvdiffrast not supported on macOS, using custom rasterizer instead
 #for quad remeshing node
-pynanoinstantmeshes
+pynanoinstantmeshes==0.0.3
 #for fast decimation node
-pyfqmr
-diso
+pyfqmr==0.5.0
