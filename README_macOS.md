@@ -1,29 +1,23 @@
 # Hunyuan3D ComfyUI Wrapper - macOS Optimized Edition
 
-This fork is specifically optimized for hardware-accelerated 3D generation on **Apple Silicon (MPS)**. It resolves common stability issues, reduces memory overhead, and provides pre-built binaries for easy setup.
+This fork is specifically optimized for hardware-accelerated 3D generation on **Apple Silicon (MPS)**. Allows Mac users to generate 3D mesh with Texture easily.
 
-## Complete Features for MacOS (On MPS gpu, no cuda or cpu fallback needed)
+![image](./example_mac.webp)
+
+## Completed Features for MacOS (On MPS gpu, no cuda or cpu fallback needed)
 
 | Topic | Description |
 |-------|-------------|
 | ✅ Shape Generation | (Hunyuan3D-DiT-v2-0) - shape-gen is officially supported for mac, you can even try v2.1 on ComfyUI |
 | ✅ Delight | (Hunyuan3D-Delight-v2-0) - help remove image lighting so texture generation is cleaner (optional) |
-| ✅ Texture Generation | (Hunyuan3D-Paint-v2-0 & turbo) - texture-gen is now available "USING GPU", Thanks for @cf on https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/151#issuecomment-2822919008 |
+| ✅ Texture Generation | (Hunyuan3D-Paint-v2-0 & turbo) - texture-gen is now available with **GPU**, Thanks for @cf on https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/151#issuecomment-2822919008 |
 | ✅ Wrapping to glb | from original hunyuan3d wrapper repo |
 
-## License Compliance Notes (Tencent Hunyuan 3D 2.0)
-Please read [LICENSE.txt](LICENSE.txt). Highlights that are easy to miss:
-- **Territory restriction**: the license **does not apply** in the EU, UK, and South Korea.
-- **Distribution requirements**: include the full license, mark modified files, and include a **Notice** file when redistributing.
-- **Acceptable Use Policy** must be passed downstream to users.
-- **No training/boosting other models** using the model/outputs (except Hunyuan3D or its derivatives).
-- **Commercial threshold**: if your product/service has >1M MAU, you must request a separate license from Tencent.
-
-Required Notice text for redistribution (per license Section 3d):
-```
-Tencent Hunyuan 3D 2.0 is licensed under the Tencent Hunyuan 3D 2.0 Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.
-```
-
+## Performance examples on Apple silicon
+| Device | RAM | Total Time (shape+texture) | notes |
+|--------|-----|------------|------|
+| MacBook Pro M1 Pro | 32GB | 300~340s | enable flashvdm, num_chunks=16k, oct_res=256 |
+| Mac Mini M4 | 24GB | 480~520s | disabled flashvdm, num_chunks=1k, oct_res=128, low_vram mode enabled |
 
 ## Installation Guide (macOS)
 ### 0. Installation Overview
@@ -119,3 +113,16 @@ You can find example workflows in the `mac_workflows/` directory, including:
 - `mac_workflows/hy3d_pro32g.json` - Working on 32GB+ unified memory with higher quality settings.
 
 These workflows are basically the same as the original from comfyui-hunyuan3dwrapper, but optimize some params and add Text2Image nodes using DreamshaperXL-Turbo, so now the complete workflow can do Text2Mesh+Texture and also the original Image2Mesh+Texture.
+
+## License Compliance Notes (Tencent Hunyuan 3D 2.0)
+Please read [LICENSE.txt](LICENSE.txt). Highlights that are easy to miss:
+- **Territory restriction**: the license **does not apply** in the EU, UK, and South Korea.
+- **Distribution requirements**: include the full license, mark modified files, and include a **Notice** file when redistributing.
+- **Acceptable Use Policy** must be passed downstream to users.
+- **No training/boosting other models** using the model/outputs (except Hunyuan3D or its derivatives).
+- **Commercial threshold**: if your product/service has >1M MAU, you must request a separate license from Tencent.
+
+Required Notice text for redistribution (per license Section 3d):
+```
+Tencent Hunyuan 3D 2.0 is licensed under the Tencent Hunyuan 3D 2.0 Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.
+```
