@@ -1,14 +1,10 @@
-
-# ComfyUI wrapper for [Hunyuan3D-2](https://github.com/Tencent/Hunyuan3D-2)
----
-
+# Hunyuan3D ComfyUI Wrapper - macOS Optimized Edition
 ## macOS Dedicated Version (Apple Silicon MPS)
 This fork provides macOS users with a fully functional 3D generation and texturing workflow.
-Please read the macOS installation and usage guide first:
-[README_macOS.md](./README_macOS.md)
+![image](./example_mac.webp)
 
-## Windows / CUDA Users Please Visit Official Repo
-This fork does not primarily maintain Windows/CUDA support.
+### Windows / CUDA Users Please Visit Official Repo
+This fork DOES NOT primarily maintain Windows/CUDA support.
 Please use the official version instead:
 https://github.com/kijai/ComfyUI-Hunyuan3DWrapper.git
 
@@ -18,126 +14,116 @@ https://github.com/kijai/ComfyUI-Hunyuan3DWrapper.git
 - The license in this repository applies to **other code** only. **/hy3dgen is excluded**; please contact @cf for permission and licensing.
 - If you are the original author and want this repository removed, please open an issue.
 
-![image](https://github.com/user-attachments/assets/a5fcd4e1-f9d1-4c21-b299-c9af85dee163)
 
-## Models
-Main model, original: https://huggingface.co/tencent/Hunyuan3D-2/blob/main/hunyuan3d-dit-v2-0/model.ckpt
+## Completed Features for MacOS (On MPS gpu, no cuda or cpu fallback needed)
 
-Converted to .safetensors: https://huggingface.co/Kijai/Hunyuan3D-2_safetensors
+| Topic | Description |
+|-------|-------------|
+| ✅ Shape Generation | (Hunyuan3D-DiT-v2-0) - shape-gen is officially supported for mac, you can even try v2.1 on ComfyUI |
+| ✅ Delight | (Hunyuan3D-Delight-v2-0) - help remove image lighting so texture generation is cleaner (optional) |
+| ✅ Texture Generation | (Hunyuan3D-Paint-v2-0 & turbo) - texture-gen is now available with **GPU**, Thanks for @cf on https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/151#issuecomment-2822919008 |
+| ✅ Wrapping to glb | from original hunyuan3d wrapper repo |
 
-to `ComfyUI/models/diffusion_models/`
+## Performance examples on Apple silicon
+| Device | RAM | Total Time (shape+texture) | notes |
+|--------|-----|------------|------|
+| MacBook Pro M1 Pro | 32GB | 300~340s | enable flashvdm, num_chunks=16k, oct_res=256 |
+| Mac Mini M4 | 24GB | 480~520s | disabled flashvdm, num_chunks=1k, oct_res=128, low_vram mode enabled |
 
-Rest of the models are diffusers models, so they are wrapped and autodownloaded for now. Very new version of ComyUI is also required for the Preview3D -node.
+## Installation Guide (macOS)
+### 0. Installation Overview
+- If you only want Shape-Gen without texture, the comfyUI official template is enough.
+- But for Texture-Gen to run, "custom_rasterizer" & "differentiable_renderer" are required to be installed.
 
----
+### 1. Requirements
+Ensure you have a modern macOS environment (macOS 14+ recommended) with Python 3.10-3.13 and ComfyUI installed.
+- Recommended: Use a virtual environment of ComfyUI for all installation to avoid conflicts.
+Open ComfyUI app -> Click terminal to open up a terminal with venv activated.
 
-# Installation
-Dependencies, in your python env:
-
-`pip install -r requirements.txt`
-
-or with portable:
-
-`python_embeded\python.exe -m pip install -r ComfyUI\custom_nodes\ComfyUI-Hunyuan3DWrapper\requirements.txt`
-
-
-For the texturegen part compilation is needed, I have included my compilations as a wheel for the rasterizer, and compiled .pyd for the mesh_processor (already in place), these are compiled for:
-
-**Windows 11 python 3.12 cu126 (works with torch build on 124)**
-
-You would do `pip install wheels\custom_rasterizer-0.1-cp312-cp312-win_amd64.whl`
-
-or with portable (in `ComfyUI_windows_portable` -folder):
-`python_embeded\python.exe -m pip install ComfyUI\custom_nodes\ComfyUI-Hunyuan3DWrapper\wheels\custom_rasterizer-0.1-cp312-cp312-win_amd64.whl`
-
-**Windows 11 python 3.12 torch 2.6.0 + cu126**
-Current latest portable was updated to use pytorch 2.6.0, for this you should use new wheel:
-`python_embeded\python.exe -m pip install ComfyUI\custom_nodes\ComfyUI-Hunyuan3DWrapper\wheels\custom_rasterizer-0.1.0+torch260.cuda126-cp312-cp312-win_amd64.whl`
-
-This was tested to work on latest ComfyUI portable install
-
----
-
-## If this doesn't work or there isn't a suitable wheel available for your system. you need to compile yourself:
-
-Rasterizer, to build and install:
-
+### 2. Install Dependencies
+Navigate to the custom node directory and install the required Python packages.
+```bash
+pip install -r requirements_macos.txt
 ```
-cd hy3dgen/texgen/custom_rasterizer
-python setup.py install
+Then run: 
+```bash
+pip install -r ./custom_nodes/comfyui-hunyuan3dwrapper/hy3dgen/texgen/requirements_macos.txt
 ```
 
-**If you are using the portable ComfyUI installation:**
-For example (check the paths on your system):
-```
-cd C:\ComfyUI_windows_portable\ComfyUI\custom_nodes\ComfyUI-Hunyuan3DWrapper\hy3dgen\texgen\custom_rasterizer
-C:\ComfyUI_windows_portable\python_embeded\python.exe -m pip install .
-```
+### 3. Install Wheels (Simple)
+Use the pre-built wheels in the `wheels/` folder **if the Python version matches**.
 
-If you get an error about Python.h missing, refer to the instructions here as it's the same compilation issue (you don't need Triton itself):
-
-https://github.com/woct0rdho/triton-windows?tab=readme-ov-file#8-special-notes-for-comfyui-with-embeded-python
-
-
-Or build with `python setup.py bdist_wheel` which creates the .whl file to the dist -subfolder, which you then would pip install to your python environment. 
-End result needs to be `custom_rasterizer_kernel*.pyd` file and `custom_rasterizer` folder in your python environments `site-packages` folder.
-
----
-
-For the mesh_processor extension the build command would be this:
-```
-cd hy3dgen/texgen/differentiable_renderer
-python_embeded\python.exe setup.py build_ext --inplace
-```
-This file is supposed to be in that very folder. It is only used for the vertex inpainting, if this file doesn't exist the fallback is run on cpu and is much slower. The vertex inpainting is on it's own node and in the worst case can just be bypassed, downside would be worse filling of the textures.
-
-Again, with portable you should use the embedded python to run the commands.
-
----
-
-# Update:
-
-## Added [BPT](https://github.com/whaohan/bpt)
-
-**This has some hefty requirements, fully optional, install at your own discretion**
-```
-cd ComfyUI-Hunyuan3DWrapper\hy3dgen\shapegen\bpt
-pip install -r requirements.txt
+**Example for Python 3.13 (cp313):**
+```bash
+cd wheels
+pip install custom_rasterizer-0.3-cp313-cp313-macosx_10_13_universal2.whl
+pip install mesh_processor-0.0.0-cp313-cp313-macosx_10_13_universal2.whl
 ```
 
-## Installation with portable ComfyUI:
-from the portable's root directory:
-`python_embeded\python.exe -m pip install -r ComfyUI\custom_nodes\ComfyUI-Hunyuan3DWrapper\hy3dgen\shapegen\bpt\requirements.txt`
+**If you are on Python 3.12 (cp312):**
+- Use `custom_rasterizer-*-cp312-*.whl` and `mesh_processor-*-cp312-*.whl` if present, **or** build them manually (next section).
 
-Download weights <https://huggingface.co/whaohan/bpt/blob/refs%2Fpr%2F1/bpt-8-16-500m.pt>
+### 4. Downloading Models
+The **Delight & Paint** models will be automatically downloaded upon first run. 
+You'll only need to download the base Shape-Gen model manually:
+```
+📂 ComfyUI/
+└── 📂 models/
+    ├── 📂 checkpoints/
+    │   └── DreamShaperXL-Turbo.safetensors (for t2i, optional)
+    └── 📂 diffusion_models/
+        └── hunyuan3d-dit-v2-0-fp16.safetensors (for shape-gen)
+```
+Download safetensors from huggingface:
+https://huggingface.co/Kijai/Hunyuan3D-2_safetensors
 
-Copy `bpt-8-16-500m.pt` to `ComfyUI-Hunyuan3DWrapper-main\hy3dgen\shapegen\bpt`
+## Manual Build & Install Wheels (cp312 or other)
+If you do **not** have matching wheels, build them with the **same Python** that runs ComfyUI.
 
-# Xatlas upgrade procedure to fix UV wrapping high poly meshes
+1. **Custom Rasterizer**:
+  ```bash
+  cd hy3dgen/texgen/custom_rasterizer
+  python3 -m pip install -U pip setuptools wheel
+  python3 setup.py bdist_wheel
+  python3 -m pip install dist/*.whl
+  ```
+2. **Mesh Processor**:
+  ```bash
+  cd hy3dgen/texgen/differentiable_renderer
+  python3 setup.py bdist_wheel
+  python3 -m pip install dist/*.whl
+  ```
 
-`python_embeded\python.exe -m pip uninstall xatlas`
+### Python 3.12 (ComfyUI App) — Required for `custom_rasterizer_kernel`
+If you are using the ComfyUI macOS app (embedded Python 3.12), you **must** build and install the extensions with the **same Python executable** that runs ComfyUI. Otherwise you will see:
+`ModuleNotFoundError: No module named 'custom_rasterizer_kernel'`.
 
-in the portable root folder (`ComfyUI_windows_portable`):
+1. **Find ComfyUI's Python virtual env** (varies by install):
+  - Activate the virtual environment used by ComfyUI:
+    ```bash
+    source /path/to/ComfyUI/.venv/bin/activate
+    ```
 
-`git clone --recursive https://github.com/mworchel/xatlas-python.git`
+2. **Build and install with ComfyUI's Python** :
+  ```bash
+  # Custom Rasterizer
+  cd hy3dgen/texgen/custom_rasterizer
+  python3 -m pip install -U pip setuptools wheel
+  python3 setup.py bdist_wheel
+  python3 -m pip install dist/*.whl
 
-`cd .\xatlas-python\extern`
+  # Mesh Processor
+  cd ../differentiable_renderer
+  python3 setup.py bdist_wheel
+  python3 -m pip install dist/*.whl
+  ```
 
-delete `xatlas` folder 
+## Workflow Examples
+You can find example workflows in the `mac_workflows/` directory, including:
+- `mac_workflows/hy3d_mini24g.json` - Working on 24GB+ unified memory.
+- `mac_workflows/hy3d_pro32g.json` - Working on 32GB+ unified memory with higher quality settings.
 
-`git clone --recursive https://github.com/jpcy/xatlas`
-
-in `xatlas-python\extern\xatlas\source\xatlas` modify `xatlas.cpp`
-
-change line 6774: `#if 0` to `//#if 0`
-
-change line 6778: `#endif` to `//#endif`
-
-Finally go back to portable root (`ComfyUI_windows_portable`) folder:
-
-`.\python_embeded\python.exe -m pip install .\xatlas-python\`
-
----
+These workflows are basically the same as the original from comfyui-hunyuan3dwrapper, but optimize some params and add Text2Image nodes using DreamshaperXL-Turbo, so now the complete workflow can do Text2Mesh+Texture and also the original Image2Mesh+Texture.
 
 ## License Compliance Notes (Tencent Hunyuan 3D 2.0)
 Please read [LICENSE.txt](LICENSE.txt). Highlights that are easy to miss:
