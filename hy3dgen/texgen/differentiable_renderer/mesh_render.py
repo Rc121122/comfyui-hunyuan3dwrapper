@@ -23,6 +23,8 @@
 # by Tencent in accordance with TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT.
 
 import cv2
+import os
+import sys
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -155,7 +157,15 @@ class MeshRender():
 
         self.raster_mode = raster_mode
         if self.raster_mode == 'cr':
-            import custom_rasterizer as cr
+            try:
+                import custom_rasterizer as cr
+            except ModuleNotFoundError:
+                local_cr_root = os.path.abspath(
+                    os.path.join(os.path.dirname(__file__), "..", "custom_rasterizer")
+                )
+                if local_cr_root not in sys.path:
+                    sys.path.insert(0, local_cr_root)
+                import custom_rasterizer as cr
             self.raster = cr
         else:
             raise f'No raster named {self.raster_mode}'

@@ -1340,6 +1340,7 @@ class Hy3DVAEDecode:
             "optional": {
                 "enable_flash_vdm": ("BOOLEAN", {"default": True}),
                 "force_offload": ("BOOLEAN", {"default": True, "tooltip": "Offloads the model to the offload device once the process is done."}),
+                "low_vram": ("BOOLEAN", {"default": False, "tooltip": "Lower memory usage during decoding (slower)."}),
 
             }
         }
@@ -1349,11 +1350,23 @@ class Hy3DVAEDecode:
     FUNCTION = "process"
     CATEGORY = "Hunyuan3DWrapper"
 
-    def process(self, vae, latents, box_v, octree_resolution, mc_level, num_chunks, mc_algo, enable_flash_vdm=True, force_offload=True):
+    def process(self, vae, latents, box_v, octree_resolution, mc_level, num_chunks, mc_algo, enable_flash_vdm=True, force_offload=True, low_vram=False):
         device = mm.get_torch_device()
         offload_device = mm.unet_offload_device()
 
         vae.to(device)
+
+        if low_vram:
+            enable_flash_vdm = False
+            num_chunks = min(num_chunks, 1000)
+            octree_resolution = min(octree_resolution, 256)
+            try:
+                import gc
+                gc.collect()
+                if hasattr(torch, "mps"):
+                    torch.mps.empty_cache()
+            except Exception:
+                pass
 
         vae.enable_flashvdm_decoder(
             enabled=enable_flash_vdm,
@@ -1361,6 +1374,10 @@ class Hy3DVAEDecode:
         
         latents = 1. / vae.scale_factor * latents
         latents = vae(latents)
+
+        mini_grid_num = 4
+        if low_vram:
+            mini_grid_num = 8
         
         outputs = vae.latents2mesh(
             latents,
@@ -1369,6 +1386,7 @@ class Hy3DVAEDecode:
             num_chunks=num_chunks,
             octree_resolution=octree_resolution,
             mc_algo=mc_algo,
+            mini_grid_num=mini_grid_num,
         )[0]
         if force_offload:
             vae.to(offload_device)

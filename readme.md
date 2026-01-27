@@ -2,9 +2,15 @@
 # ComfyUI wrapper for [Hunyuan3D-2](https://github.com/Tencent/Hunyuan3D-2)
 ---
 
-# Update MacOS support
-
+## Update version for MacOS support
+### This fork is modified version of the original ComfyUI-Hunyuan3DWrapper to support macOS (Apple Silicon MPS) natively.
 [README_macOS.md](./README_macOS.md)
+
+## Disclaimer & Credits
+- Credit for macOS texture-gen support and related guidance: @cf on https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/151#issuecomment-2822919008
+- **Most of the code under /hy3dgen is provided by @cf.**
+- The license in this repository applies to **other code** only. **/hy3dgen is excluded**; please contact @cf for permission and licensing.
+- If you are the original author and want this repository removed, please open an issue.
 
 ![image](https://github.com/user-attachments/assets/a5fcd4e1-f9d1-4c21-b299-c9af85dee163)
 
@@ -126,3 +132,16 @@ Finally go back to portable root (`ComfyUI_windows_portable`) folder:
 `.\python_embeded\python.exe -m pip install .\xatlas-python\`
 
 ---
+
+## License Compliance Notes (Tencent Hunyuan 3D 2.0)
+Please read [LICENSE.txt](LICENSE.txt). Highlights that are easy to miss:
+- **Territory restriction**: the license **does not apply** in the EU, UK, and South Korea.
+- **Distribution requirements**: include the full license, mark modified files, and include a **Notice** file when redistributing.
+- **Acceptable Use Policy** must be passed downstream to users.
+- **No training/boosting other models** using the model/outputs (except Hunyuan3D or its derivatives).
+- **Commercial threshold**: if your product/service has >1M MAU, you must request a separate license from Tencent.
+
+Required Notice text for redistribution (per license Section 3d):
+```
+Tencent Hunyuan 3D 2.0 is licensed under the Tencent Hunyuan 3D 2.0 Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.
+```
