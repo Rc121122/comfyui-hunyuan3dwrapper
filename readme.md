@@ -42,9 +42,6 @@ Open ComfyUI app -> Click terminal to open up a terminal with venv activated.
 
 ### 2. Install Dependencies
 Navigate to the custom node directory and install the required Python packages.
-```bash
-pip install -r requirements_macos.txt
-```
 Then run: 
 ```bash
 pip install -r ./custom_nodes/comfyui-hunyuan3dwrapper/hy3dgen/texgen/requirements_macos.txt
