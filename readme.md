@@ -2,9 +2,15 @@
 # ComfyUI wrapper for [Hunyuan3D-2](https://github.com/Tencent/Hunyuan3D-2)
 ---
 
-## Update version for MacOS support
-### This fork is modified version of the original ComfyUI-Hunyuan3DWrapper to support macOS (Apple Silicon MPS) natively.
+## macOS Dedicated Version (Apple Silicon MPS)
+This fork provides macOS users with a fully functional 3D generation and texturing workflow.
+Please read the macOS installation and usage guide first:
 [README_macOS.md](./README_macOS.md)
+
+## Windows / CUDA Users Please Visit Official Repo
+This fork does not primarily maintain Windows/CUDA support.
+Please use the official version instead:
+https://github.com/kijai/ComfyUI-Hunyuan3DWrapper.git
 
 ## Disclaimer & Credits
 - Credit for macOS texture-gen support and related guidance: @cf on https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/151#issuecomment-2822919008
