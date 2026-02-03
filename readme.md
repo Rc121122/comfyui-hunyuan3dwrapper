@@ -27,8 +27,8 @@ https://github.com/kijai/ComfyUI-Hunyuan3DWrapper.git
 ## Performance examples on Apple silicon
 | Device | RAM | Total Time (shape+texture) | notes |
 |--------|-----|------------|------|
-| MacBook Pro M1 Pro | 32GB | 300~340s | enable flashvdm, num_chunks=16k, oct_res=256 |
-| Mac Mini M4 | 24GB | 480~520s | disabled flashvdm, num_chunks=1k, oct_res=128, low_vram mode enabled |
+| MacBook Pro M1 Pro | 32GB | 300~340s | num_chunks=16k, oct_res=256 |
+| Mac Mini M4 | 24GB | 420~450s | num_chunks=500, oct_res=256 |
 
 ## Installation Guide (macOS)
 ### 0. Installation Overview
@@ -70,6 +70,7 @@ You'll only need to download the base Shape-Gen model manually:
     │   └── DreamShaperXL-Turbo.safetensors (for t2i, optional)
     └── 📂 diffusion_models/
         └── hunyuan3d-dit-v2-0-fp16.safetensors (for shape-gen)
+        support all v2.0 models, including: turbo, mini...
 ```
 Download safetensors from huggingface:
 https://huggingface.co/Kijai/Hunyuan3D-2_safetensors

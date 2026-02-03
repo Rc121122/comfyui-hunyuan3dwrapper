@@ -1455,7 +1455,7 @@
         "Node name for S&R": "easy showAnything"
       },
       "widgets_values": [
-        "3D/Hy3D_textured_00005_.glb"
+        "3D/Hy3D_textured_00021_.glb"
       ]
     },
     {
@@ -1502,20 +1502,20 @@
           "fov": 75,
           "state": {
             "position": {
-              "x": 0.25797431441850366,
-              "y": 1.912255063636888,
-              "z": 5.2853607932877535
+              "x": 0.23708694257485832,
+              "y": 6.269793813238687,
+              "z": 11.647860159609618
             },
             "target": {
               "x": 0,
-              "y": 2.3263756986866806,
+              "y": 2.5,
               "z": 0
             },
             "zoom": 1,
             "cameraType": "perspective"
           }
         },
-        "Last Time Model File": "3D/Hy3D_textured_00005_.glb",
+        "Last Time Model File": "3D/Hy3D_textured_00021_.glb",
         "Scene Config": {
           "showGrid": true,
           "backgroundColor": "#282828",
@@ -1527,7 +1527,7 @@
         }
       },
       "widgets_values": [
-        "3D/Hy3D_textured_00005_.glb",
+        "3D/Hy3D_textured_00021_.glb",
         ""
       ]
     },
@@ -1710,90 +1710,6 @@
       "widgets_values": []
     },
     {
-      "id": 160,
-      "type": "Hy3DSampleMultiView",
-      "pos": [
-        2098.29649740997,
-        861.5518583440361
-      ],
-      "size": [
-        311.7241516113281,
-        274
-      ],
-      "flags": {},
-      "order": 47,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "pipeline",
-          "type": "HY3DDIFFUSERSPIPE",
-          "link": 280
-        },
-        {
-          "name": "ref_image",
-          "type": "IMAGE",
-          "link": 317
-        },
-        {
-          "name": "normal_maps",
-          "type": "IMAGE",
-          "link": 282
-        },
-        {
-          "name": "position_maps",
-          "type": "IMAGE",
-          "link": 283
-        },
-        {
-          "name": "camera_config",
-          "shape": 7,
-          "type": "HY3DCAMERA",
-          "link": 284
-        },
-        {
-          "name": "scheduler",
-          "shape": 7,
-          "type": "NOISESCHEDULER",
-          "link": 285
-        },
-        {
-          "name": "samples",
-          "shape": 7,
-          "type": "LATENT",
-          "link": null
-        },
-        {
-          "name": "view_size",
-          "type": "INT",
-          "widget": {
-            "name": "view_size"
-          },
-          "link": 286
-        }
-      ],
-      "outputs": [
-        {
-          "name": "image",
-          "type": "IMAGE",
-          "links": [
-            287,
-            289,
-            347
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "Hy3DSampleMultiView"
-      },
-      "widgets_values": [
-        512,
-        5,
-        1024,
-        "fixed",
-        1
-      ]
-    },
-    {
       "id": 204,
       "type": "ImageResize+",
       "pos": [
@@ -1958,55 +1874,6 @@
       "widgets_values": []
     },
     {
-      "id": 59,
-      "type": "Hy3DPostprocessMesh",
-      "pos": [
-        374.76084222359435,
-        -87.3295838196481
-      ],
-      "size": [
-        315,
-        174
-      ],
-      "flags": {},
-      "order": 35,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "trimesh",
-          "type": "TRIMESH",
-          "link": 251
-        },
-        {
-          "name": "mask",
-          "shape": 7,
-          "type": "MASK",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "trimesh",
-          "type": "TRIMESH",
-          "slot_index": 0,
-          "links": [
-            86,
-            133
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "Hy3DPostprocessMesh"
-      },
-      "widgets_values": [
-        true,
-        true,
-        true,
-        20000,
-        true
-      ]
-    },
-    {
       "id": 153,
       "type": "Preview3D",
       "pos": [
@@ -2050,9 +1917,9 @@
           "fov": 75,
           "state": {
             "position": {
-              "x": -3.6642377854004793,
-              "y": 3.6113748048387526,
-              "z": 4.9449178096494295
+              "x": -6.176127805101152,
+              "y": 4.357853244927492,
+              "z": 14.091233490354801
             },
             "target": {
               "x": 0,
@@ -2063,7 +1930,7 @@
             "cameraType": "perspective"
           }
         },
-        "Last Time Model File": "3D/Hy3D_00031_.glb",
+        "Last Time Model File": "3D/Hy3D_00047_.glb",
         "Scene Config": {
           "showGrid": true,
           "backgroundColor": "#282828",
@@ -2075,7 +1942,7 @@
         }
       },
       "widgets_values": [
-        "3D/Hy3D_00031_.glb",
+        "3D/Hy3D_00047_.glb",
         ""
       ]
     },
@@ -2164,7 +2031,7 @@
       "widgets_values": [
         4,
         10,
-        803408155410123,
+        868387811697857,
         "randomize",
         "FlowMatchEulerDiscreteScheduler",
         true
@@ -2220,6 +2087,232 @@
       ]
     },
     {
+      "id": 13,
+      "type": "LoadImage",
+      "pos": [
+        -1560.4154553149158,
+        -797.7828826021183
+      ],
+      "size": [
+        315,
+        314.0000305175781
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "cat.jpg",
+        "image"
+      ]
+    },
+    {
+      "id": 207,
+      "type": "Note",
+      "pos": [
+        -1591.163144791087,
+        93.00470716975468
+      ],
+      "size": [
+        380.79106461566676,
+        118.74748342473765
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "\"t2i\" is a fast text to image subgraph node using DreamShapeXL-turbo, you can use any other image source"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 160,
+      "type": "Hy3DSampleMultiView",
+      "pos": [
+        2098.29649740997,
+        861.5518583440361
+      ],
+      "size": [
+        311.7241516113281,
+        274
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "HY3DDIFFUSERSPIPE",
+          "link": 280
+        },
+        {
+          "name": "ref_image",
+          "type": "IMAGE",
+          "link": 317
+        },
+        {
+          "name": "normal_maps",
+          "type": "IMAGE",
+          "link": 282
+        },
+        {
+          "name": "position_maps",
+          "type": "IMAGE",
+          "link": 283
+        },
+        {
+          "name": "camera_config",
+          "shape": 7,
+          "type": "HY3DCAMERA",
+          "link": 284
+        },
+        {
+          "name": "scheduler",
+          "shape": 7,
+          "type": "NOISESCHEDULER",
+          "link": 285
+        },
+        {
+          "name": "samples",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "view_size",
+          "type": "INT",
+          "widget": {
+            "name": "view_size"
+          },
+          "link": 286
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            287,
+            289,
+            347
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Hy3DSampleMultiView"
+      },
+      "widgets_values": [
+        512,
+        4,
+        817536039832453,
+        "randomize",
+        1
+      ]
+    },
+    {
+      "id": 59,
+      "type": "Hy3DPostprocessMesh",
+      "pos": [
+        371.1483191699454,
+        -94.32749524393235
+      ],
+      "size": [
+        315,
+        174
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "link": 251
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "slot_index": 0,
+          "links": [
+            86,
+            133
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Hy3DPostprocessMesh"
+      },
+      "widgets_values": [
+        true,
+        true,
+        true,
+        40000,
+        true
+      ]
+    },
+    {
+      "id": 177,
+      "type": "StringReplace",
+      "pos": [
+        -2042.0313194972455,
+        -366.40419371807747
+      ],
+      "size": [
+        397.38430521678697,
+        259.9041093884798
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            313
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringReplace"
+      },
+      "widgets_values": [
+        "(1 single object:1.3), (full body:1.3), An isolated photo of 1 {object}, photorealistic details. Clean white background.",
+        "{object}",
+        "cat"
+      ]
+    },
+    {
       "id": 140,
       "type": "Hy3DVAEDecode",
       "pos": [
@@ -2260,106 +2353,13 @@
       },
       "widgets_values": [
         1.01,
-        128,
-        1000,
+        256,
+        500,
         0,
         "mc",
-        false,
-        false,
-        true
-      ]
-    },
-    {
-      "id": 206,
-      "type": "Note",
-      "pos": [
-        8.324900908015483,
-        210.21812579707162
-      ],
-      "size": [
-        402.8150522471094,
-        128.14728095602334
-      ],
-      "flags": {},
-      "order": 14,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "properties": {},
-      "widgets_values": [
-        "My Mac Mini only have 24GB of RAM, anyone with higher than 24GB might work base on this\n- Octree_res: 128\n- num_chunks: 1000\n- low_vram: enable"
-      ],
-      "color": "#432",
-      "bgcolor": "#653"
-    },
-    {
-      "id": 177,
-      "type": "StringReplace",
-      "pos": [
-        -2042.0313194972455,
-        -366.40419371807747
-      ],
-      "size": [
-        397.38430521678697,
-        259.9041093884798
-      ],
-      "flags": {},
-      "order": 15,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            313
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "StringReplace"
-      },
-      "widgets_values": [
-        "(1 single object:1.3), (full body:1.3), An isolated photo of a {object}, photorealistic details. Clean white background.",
-        "{object}",
-        "cat"
-      ]
-    },
-    {
-      "id": 13,
-      "type": "LoadImage",
-      "pos": [
-        -1560.4154553149158,
-        -797.7828826021183
-      ],
-      "size": [
-        315,
-        314.0000305175781
-      ],
-      "flags": {},
-      "order": 16,
-      "mode": 4,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "slot_index": 0,
-          "links": []
-        },
-        {
-          "name": "MASK",
-          "type": "MASK",
-          "slot_index": 1,
-          "links": []
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "LoadImage"
-      },
-      "widgets_values": [
-        "cat.jpg",
-        "image"
+        true,
+        true,
+        false
       ]
     },
     {
@@ -2408,15 +2408,15 @@
       ]
     },
     {
-      "id": 207,
+      "id": 206,
       "type": "Note",
       "pos": [
-        -1591.163144791087,
-        93.00470716975468
+        8.324900908015483,
+        210.21812579707162
       ],
       "size": [
-        380.79106461566676,
-        118.74748342473765
+        402.8150522471094,
+        128.14728095602334
       ],
       "flags": {},
       "order": 17,
@@ -2425,7 +2425,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "\"t2i\" is a fast text to image subgraph node using DreamShapeXL-turbo, you can use any other image source"
+        "My Mac Mini only have 24GB of RAM, anyone with higher than 24GB might work base on this\n- Octree_res: 256\n- num_chunks: 500\n- low_vram: off (mind RAM limit)\n- fastvdm: on"
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -3244,50 +3244,6 @@
             ]
           },
           {
-            "id": 170,
-            "type": "CLIPTextEncode",
-            "pos": [
-              719.9018723162417,
-              -3465.319840009518
-            ],
-            "size": [
-              425.27801513671875,
-              180.6060791015625
-            ],
-            "flags": {},
-            "order": 6,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "clip",
-                "name": "clip",
-                "type": "CLIP",
-                "link": 300
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "条件",
-                "name": "CONDITIONING",
-                "type": "CONDITIONING",
-                "slot_index": 0,
-                "links": [
-                  304
-                ]
-              }
-            ],
-            "properties": {
-              "Node name for S&R": "CLIPTextEncode",
-              "cnr_id": "comfy-core",
-              "ver": "0.3.65"
-            },
-            "widgets_values": [
-              "(embeddings:easynegative:1), text"
-            ],
-            "color": "#223",
-            "bgcolor": "#335"
-          },
-          {
             "id": 171,
             "type": "CLIPTextEncode",
             "pos": [
@@ -3476,7 +3432,7 @@
               "ver": "0.3.65"
             },
             "widgets_values": [
-              414764915812595,
+              8208755264714,
               "randomize",
               4,
               1,
@@ -3581,6 +3537,50 @@
             "widgets_values": [
               "dreamshaperXL_lightningDPMSDE.safetensors"
             ]
+          },
+          {
+            "id": 170,
+            "type": "CLIPTextEncode",
+            "pos": [
+              719.9018723162417,
+              -3465.319840009518
+            ],
+            "size": [
+              425.27801513671875,
+              180.6060791015625
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 300
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "条件",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  304
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode",
+              "cnr_id": "comfy-core",
+              "ver": "0.3.65"
+            },
+            "widgets_values": [
+              "(embeddings:easynegative:1), multiple objects"
+            ],
+            "color": "#223",
+            "bgcolor": "#335"
           }
         ],
         "groups": [
@@ -3747,13 +3747,13 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.45949729863573524,
+      "scale": 0.21435888100000763,
       "offset": [
-        695.291784157543,
-        714.9826394082339
+        2760.9246101246026,
+        1081.5297732125673
       ]
     },
-    "frontendVersion": "1.36.14",
+    "frontendVersion": "1.37.11",
     "workflowRendererVersion": "LG",
     "node_versions": {
       "comfy-core": "0.3.14",
